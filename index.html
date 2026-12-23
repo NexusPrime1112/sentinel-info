@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel Partner Collab — sentiniel.info</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+    <div class="max-w-5xl mx-auto px-4 py-10 space-y-6">
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-slate-50 border border-emerald-500/30 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-600/30 text-[11px] font-mono font-semibold text-emerald-700">
+            SENTINEL PARTNER COLLAB PROGRAM · SENTINIEL.INFO
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Launch Your Own Monetized Sentinel Partner Site
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Partner with Sentinel and get your own dedicated monetized link on
+            <span class="font-mono font-semibold text-emerald-700">sentiniel.online/&lt;your-id&gt;</span>.
+            Within <strong>24 hours</strong> of approval, we provide your custom URL plus a new
+            <strong>Email, GitHub, Cloudflare, and Adsterra account</strong> where you can view,
+            manage, and withdraw your monetization revenue.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              id="open-collab-btn"
+              type="button"
+              class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm cursor-pointer transition-colors"
+            >
+              Collab
+            </button>
+            <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+              Custom URL &amp; full account kit delivered within 24 hours
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">1. Dedicated Email</h3>
+          <p class="text-xs text-slate-600">Fresh email account provisioned for your partner identity and alerts.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">2. GitHub Account</h3>
+          <p class="text-xs text-slate-600">Dedicated GitHub repository connected directly to your deployment.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">3. Cloudflare Pages</h3>
+          <p class="text-xs text-slate-600">Fast global hosting wired into <span class="font-mono">sentiniel.online</span>.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900">4. Adsterra Revenue</h3>
+          <p class="text-xs text-slate-600">Your own Adsterra dashboard to track, manage, and withdraw earnings.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collab Modal -->
+    <div id="collab-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+      <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Apply for Partner Collab</h3>
+            <p class="text-[11px] text-slate-500">We will provide your custom URL within 24 hours</p>
+          </div>
+          <button id="close-collab-btn" type="button" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">✕</button>
+        </div>
+
+        <div id="collab-success" class="hidden p-6 text-center space-y-3">
+          <div class="text-emerald-600 text-2xl font-bold">✓</div>
+          <h4 class="text-base font-bold text-slate-900">Collab Request Received!</h4>
+          <p class="text-xs text-slate-600">Reference ID: <span id="collab-ref-id" class="font-mono font-bold text-emerald-700"></span></p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            We will provide your <span class="font-mono font-semibold">sentiniel.online</span> URL within <strong>24 hours</strong>,
+            along with your new Email, GitHub, Cloudflare, and Adsterra account credentials to manage and withdraw your revenue.
+          </p>
+          <button id="done-collab-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold cursor-pointer">Done</button>
+        </div>
+
+        <form id="collab-form" class="p-5 space-y-3">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-500/30 text-[11px] text-emerald-900 leading-relaxed">
+            Within <strong>24 hours</strong>, we will provide your custom URL plus a new
+            <strong>Email, GitHub, Cloudflare &amp; Adsterra account</strong> where you can see, manage, and withdraw your monetization revenue.
+          </div>
+          <input id="f-name" type="text" required placeholder="Full Name *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-social" type="url" required placeholder="Social Media Profile URL (https://...) *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-phone" type="tel" required placeholder="Mobile Number *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="f-code" type="text" placeholder="Partner Code (Optional, e.g. PRT-1)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono uppercase" />
+          <div id="f-error" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+          <button id="f-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">Submit Collab Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById('collab-modal');
+      const form = document.getElementById('collab-form');
+      const successBox = document.getElementById('collab-success');
+      const errBox = document.getElementById('f-error');
+      const refParam = new URLSearchParams(window.location.search).get('ref') || '';
+      if (refParam) document.getElementById('f-code').value = refParam.trim().toUpperCase();
+
+      document.getElementById('open-collab-btn').onclick = () => {
+        form.classList.remove('hidden');
+        successBox.classList.add('hidden');
+        errBox.classList.add('hidden');
+        modal.classList.remove('hidden');
+      };
+      document.getElementById('close-collab-btn').onclick = () => modal.classList.add('hidden');
+      document.getElementById('done-collab-btn').onclick = () => modal.classList.add('hidden');
+
+      async function resolveFastestBackend() {
+        const res = await fetch('https://nexusprime1112.github.io/sentinel/api-endpoint.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Endpoint config unavailable');
+        const d = await res.json();
+        const urls = new Set();
+        if (d.endpoints && typeof d.endpoints === 'object') {
+          Object.values(d.endpoints).forEach((v) => {
+            if (typeof v === 'string' && v.trim()) urls.add(v.trim());
+            else if (v && v.apiUrl) urls.add(String(v.apiUrl).trim());
+          });
+        }
+        if (d.apiUrl) urls.add(String(d.apiUrl).trim());
+        const list = Array.from(urls);
+        if (!list.length) return '';
+        if (list.length === 1) return list[0];
+        try {
+          return await Promise.any(list.map(async (base) => {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 4000);
+            try {
+              const r = await fetch(base.replace(/\/$/, '') + '/api/health', { cache: 'no-store', signal: ctrl.signal });
+              if (!r.ok) throw new Error('unhealthy');
+              return base;
+            } finally { clearTimeout(t); }
+          }));
+        } catch { return list[0]; }
+      }
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        errBox.classList.add('hidden');
+        const btn = document.getElementById('f-submit');
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+        try {
+          const base = await resolveFastestBackend();
+          if (!base) throw new Error('Live backend is starting up. Please retry in a moment.');
+          const res = await fetch(base.replace(/\/$/, '') + '/api/collab', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: document.getElementById('f-name').value.trim(),
+              email: document.getElementById('f-email').value.trim(),
+              socialUrl: document.getElementById('f-social').value.trim(),
+              phone: document.getElementById('f-phone').value.trim(),
+              partnerCode: document.getElementById('f-code').value.trim().toUpperCase(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Submission failed.');
+          document.getElementById('collab-ref-id').textContent = data.collab?.id || 'CLB-OK';
+          form.reset();
+          form.classList.add('hidden');
+          successBox.classList.remove('hidden');
+        } catch (err) {
+          errBox.textContent = err.message || 'Network error. Please try again.';
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Submit Collab Request';
+        }
+      };
+    </script>
+  </body>
+</html>
